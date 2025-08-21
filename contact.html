@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Epochal Ventures</title>
+  <meta name="description" content="Contact Epochal Ventures." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><img class="logo" src="assets/logo.svg" alt="" aria-hidden="true"/><div class="title">Epochal Ventures</div></div>
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="mission.html">Mission</a>
+        <a href="focus.html">Focus</a>
+        <a href="founders.html">For Founders</a>
+        <a href="memos.html">Memos</a>
+        <a class="cta" href="contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Contact</h1>
+        <p class="lede">Builders: share a brief on the problem, your wedge, and two customer quotes. We’ll reply if it’s a fit.</p>
+      </section>
+      <section>
+        <!-- Replace the action URL with your Formspree/Basin endpoint -->
+        <form id="contactForm" method="post" action="https://formspree.io/f/your-id-here" novalidate>
+          <div class="cards">
+            <label>
+              <span class="sr-only">Name</span>
+              <input type="text" name="name" placeholder="Your name" required>
+            </label>
+            <label>
+              <span class="sr-only">Email</span>
+              <input type="email" name="email" placeholder="Email" required>
+            </label>
+          </div>
+          <label>
+            <span class="sr-only">Message</span>
+            <textarea name="message" rows="6" placeholder="What are you building?" required></textarea>
+          </label>
+          <button class="cta" type="submit">Send</button>
+          <p class="muted" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <footer class="footer"><div>© <span id="y"></span> Epochal Ventures</div></footer>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = 'Sending…';
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }});
+      if (res.ok) { msg.textContent = 'Thanks — we\\'ll be in touch.'; form.reset(); }
+      else { msg.textContent = 'Something went wrong. Email zpulichino@gmail.com directly.'; }
+    });
+  </script>
+</body>
+</html>

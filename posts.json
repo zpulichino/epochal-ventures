@@ -1,0 +1,24 @@
+[
+    {
+      "title": "Agent Security Market Map",
+      "date": "2025-09-01",
+      "tags": ["AI Infra", "Security"],
+      "summary": "The primitives, players, and paths to defensibility for agentic systems.",
+      "url": "#"
+    },
+    {
+      "title": "Inference Cost Curves & What They Enable",
+      "date": "2025-09-15",
+      "tags": ["AI Infra"],
+      "summary": "Falling costs reshape product strategy and GTM in AI-native SaaS.",
+      "url": "#"
+    },
+    {
+      "title": "Duty-Drawback Fintech: A Hidden FinOps Rail",
+      "date": "2025-10-01",
+      "tags": ["Fintech Ops"],
+      "summary": "Where automation unlocks cash for mid-market exporters.",
+      "url": "#"
+    }
+  ]
+  

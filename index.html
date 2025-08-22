@@ -6,40 +6,56 @@
   <title>Epochal Ventures — Backing the companies that define eras</title>
   <meta name="description" content="Epochal Ventures backs founders building AI infrastructure, cybersecurity APIs, and fintech operations tools." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="canonical" href="https://epochal-ventures.example/" />
-  <meta property="og:title" content="Epochal Ventures" />
-  <meta property="og:description" content="Backing the companies that define eras." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/social-card.png" />
-  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/styles.css" />
-  <!-- Optional privacy-friendly analytics (uncomment when you have a domain)
-  <script defer data-domain="epochalventures.com" src="https://plausible.io/js/script.js"></script>
-  -->
+  <!-- Social -->
+  <meta property="og:title" content="Epochal Ventures">
+  <meta property="og:description" content="Backing the companies that define eras.">
+  <meta property="og:image" content="https://zpulichino.github.io/epochal-ventures/assets/social-card.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zpulichino.github.io/epochal-ventures/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Epochal Ventures">
+  <meta name="twitter:description" content="Backing the companies that define eras.">
+  <meta name="twitter:image" content="https://zpulichino.github.io/epochal-ventures/assets/social-card.png">
 </head>
 <body>
   <div class="wrap">
     <header>
       <div class="brand">
-        <img class="logo" src="assets/logo.svg" alt="" aria-hidden="true"/>
+        <img class="logo" src="assets/logo.svg" alt="" aria-hidden="true" />
         <div class="title">Epochal Ventures</div>
       </div>
-      <nav aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="mission.html">Mission</a>
-        <a href="focus.html">Focus</a>
-        <a href="founders.html">For Founders</a>
-        <a href="memos.html">Memos</a>
+    
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+    
+        <!-- Dropdown -->
+        <div class="dropdown" id="aboutMenu">
+          <button
+            type="button"
+            class="nav-link dropdown-toggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="aboutMenuContent">
+            About <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-content" id="aboutMenuContent" role="menu">
+            <a role="menuitem" href="about-firm.html">About the Firm</a>
+            <a role="menuitem" href="about-team.html">About the Team</a>
+          </div>
+        </div>
+    
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="newsletter.html">Newsletter</a>
         <a class="cta" href="contact.html">Contact</a>
       </nav>
     </header>
-
+    
     <main>
       <section class="hero">
         <div class="eyebrow">Early-Stage Investor</div>
         <h1>Backing the companies that define eras.</h1>
-        <p class="lede">We partner with technical founders building <strong>AI infrastructure</strong>, <strong>cybersecurity APIs</strong>, and <strong>fintech operations tools</strong>. Our goal is to help teams turn decisive inflection points into category-defining outcomes.</p>
+        <p class="lede">We partner with technical founders building <strong>AI infrastructure</strong>, <strong>cybersecurity APIs</strong>, and <strong>fintech operations tools</strong>.</p>
         <div class="pill">AI Infra · Cyber APIs · Fintech Ops</div>
       </section>
 
@@ -50,6 +66,7 @@
 
       <footer class="footer">
         <div>© <span id="y"></span> Epochal Ventures</div>
+        <div class="muted">NYC • Static site</div>
       </footer>
     </main>
   </div>

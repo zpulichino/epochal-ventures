@@ -7,60 +7,168 @@
   <meta name="description" content="Contact Epochal Ventures." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- Social Sharing Meta -->
+  <meta property="og:title" content="Epochal Ventures">
+  <meta property="og:description" content="Backing the companies that define eras.">
+  <meta property="og:image" content="https://zpulichino.github.io/epochal-ventures/assets/social-card.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zpulichino.github.io/epochal-ventures/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Epochal Ventures">
+  <meta name="twitter:description" content="Backing the companies that define eras.">
+  <meta name="twitter:image" content="https://zpulichino.github.io/epochal-ventures/assets/social-card.png">
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="brand"><img class="logo" src="assets/logo.svg" alt="" aria-hidden="true"/><div class="title">Epochal Ventures</div></div>
-      <nav aria-label="Primary">
-        <a href="index.html">Home</a>
-        <a href="mission.html">Mission</a>
-        <a href="focus.html">Focus</a>
-        <a href="founders.html">For Founders</a>
-        <a href="memos.html">Memos</a>
+      <div class="brand">
+        <img class="logo" src="assets/logo.svg" alt="" aria-hidden="true" />
+        <div class="title">Epochal Ventures</div>
+      </div>
+    
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+    
+        <!-- Dropdown -->
+        <div class="dropdown" id="aboutMenu">
+          <button
+            type="button"
+            class="nav-link dropdown-toggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="aboutMenuContent">
+            About <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-content" id="aboutMenuContent" role="menu">
+            <a role="menuitem" href="about-firm.html">About the Firm</a>
+            <a role="menuitem" href="about-team.html">About the Team</a>
+          </div>
+        </div>
+    
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="newsletter.html">Newsletter</a>
         <a class="cta" href="contact.html">Contact</a>
       </nav>
-    </header>
+    </header>    
+  
     <main>
       <section class="hero">
         <h1>Contact</h1>
-        <p class="lede">Builders: share a brief on the problem, your wedge, and two customer quotes. We’ll reply if it’s a fit.</p>
+        <p class="lede">If you’re building an era-defining company </p>
       </section>
-      <section>
-        <!-- Replace the action URL with your Formspree/Basin endpoint -->
-        <form id="contactForm" method="post" action="https://formspree.io/f/your-id-here" novalidate>
-          <div class="cards">
-            <label>
-              <span class="sr-only">Name</span>
-              <input type="text" name="name" placeholder="Your name" required>
-            </label>
-            <label>
-              <span class="sr-only">Email</span>
-              <input type="email" name="email" placeholder="Email" required>
-            </label>
+
+      <section class="contact-card">
+        <!-- Web3Forms endpoint -->
+        <form id="contactForm" method="POST" action="https://api.web3forms.com/submit" novalidate>
+          <!-- REQUIRED: your Web3Forms access key -->
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+      
+          <!-- Optional but recommended metadata -->
+          <input type="hidden" name="subject" value="New contact — Epochal Ventures">
+          <input type="hidden" name="from_name" value="Epochal Ventures Site">
+          <!-- Optional redirect after success
+          <input type="hidden" name="redirect" value="https://zpulichino.github.io/epochal-ventures/contact.html?sent=1">
+          -->
+      
+          <!-- Spam honeypot -->
+          <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true"
+                 style="position:absolute;left:-5000px;height:0;width:0;padding:0;border:0;">
+      
+          <div class="form-stack">
+            <div class="input">
+              <label for="name">Your name</label>
+              <input id="name" type="text" name="name" placeholder="Jane Founder" required>
+            </div>
+      
+            <div class="input">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="you@company.com" required>
+            </div>
+      
+            <div class="input">
+              <label for="company">Company</label>
+              <input id="company" type="text" name="company" placeholder="Acme AI, Inc.">
+            </div>
+      
+            <div class="input">
+              <label for="heard">How did you hear about us?</label>
+              <div class="select">
+                <select id="heard" name="heard" required>
+                  <option value="" disabled selected>Select an option</option>
+                  <option value="Founder referral">Founder referral</option>
+                  <option value="Investor referral">Investor referral</option>
+                  <option value="Twitter/X">Twitter / X</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Newsletter">Newsletter</option>
+                  <option value="Conference/Meetup">Conference / Meetup</option>
+                  <option value="Search">Search</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="input">
+              <label for="message">What are you building?</label>
+              <textarea id="message" name="message" rows="6"
+                        placeholder="Pitch your idea" required></textarea>
+            </div>
+      
+            <button class="btn" id="submitBtn" type="submit">Send</button>
+            <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
           </div>
-          <label>
-            <span class="sr-only">Message</span>
-            <textarea name="message" rows="6" placeholder="What are you building?" required></textarea>
-          </label>
-          <button class="cta" type="submit">Send</button>
-          <p class="muted" id="formMsg" role="status" aria-live="polite"></p>
         </form>
-      </section>
-      <footer class="footer"><div>© <span id="y"></span> Epochal Ventures</div></footer>
+      </section>          
+
+      <footer class="footer">
+        <div>© <span id="y"></span> Epochal Ventures</div>
+      </footer>
     </main>
   </div>
+
   <script src="assets/app.js"></script>
   <script>
     const form = document.getElementById('contactForm');
-    const msg = document.getElementById('formMsg');
+    const msg  = document.getElementById('formMsg');
+    const btn  = document.getElementById('submitBtn');
+  
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
+  
+      // Simple client-side validation
+      if (!form.checkValidity()) {
+        msg.textContent = 'Please fill out all fields correctly.';
+        return;
+      }
+  
       msg.textContent = 'Sending…';
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }});
-      if (res.ok) { msg.textContent = 'Thanks — we\\'ll be in touch.'; form.reset(); }
-      else { msg.textContent = 'Something went wrong. Email zpulichino@gmail.com directly.'; }
+      btn.disabled = true;
+  
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' } // Ask for JSON response
+        });
+  
+        const data = await res.json().catch(() => ({}));
+  
+        if (res.ok && (data.success === true || res.status === 200)) {
+          msg.textContent = "Thanks, we'll be in touch.";
+          form.reset();
+        } else {
+          // Show API error if available
+          const apiErr = data && data.message ? ` ${data.message}` : '';
+          msg.textContent = 'There was an issue sending your message.' + apiErr + ' You can also email zpulichino@gmail.com.';
+        }
+      } catch (err) {
+        msg.textContent = 'Network error. Please try again or email zpulichino@gmail.com.';
+      } finally {
+        btn.disabled = false;
+      }
     });
   </script>
+  
 </body>
 </html>

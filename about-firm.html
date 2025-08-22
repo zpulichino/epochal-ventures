@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About the Firm — Epochal Ventures</title>
+  <meta name="description" content="Epochal Ventures: mission, principles, and focus areas." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <!-- Social (same pattern as index) -->
+  <meta property="og:title" content="About the Firm — Epochal Ventures">
+  <meta property="og:description" content="Our mission, principles, and focus areas.">
+  <meta property="og:image" content="https://zpulichino.github.io/epochal-ventures/assets/social-card.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zpulichino.github.io/epochal-ventures/about-firm.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About the Firm — Epochal Ventures">
+  <meta name="twitter:description" content="Our mission, principles, and focus areas.">
+  <meta name="twitter:image" content="https://zpulichino.github.io/epochal-ventures/assets/social-card.png">
+</head>
+<body>
+  <div class="wrap">
+    <!-- header -->
+    <header>
+      <div class="brand">
+        <img class="logo" src="assets/logo.svg" alt="" aria-hidden="true" />
+        <div class="title">Epochal Ventures</div>
+      </div>
+    
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="index.html">Home</a>
+    
+        <!-- Dropdown -->
+        <div class="dropdown" id="aboutMenu">
+          <button
+            type="button"
+            class="nav-link dropdown-toggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="aboutMenuContent">
+            About <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-content" id="aboutMenuContent" role="menu">
+            <a role="menuitem" href="about-firm.html">About the Firm</a>
+            <a role="menuitem" href="about-team.html">About the Team</a>
+          </div>
+        </div>
+    
+        <a class="nav-link" href="portfolio.html">Portfolio</a>
+        <a class="nav-link" href="newsletter.html">Newsletter</a>
+        <a class="cta" href="contact.html">Contact</a>
+      </nav>
+    </header>    
+
+    <main>
+      <section class="hero">
+        <h1>About the Firm</h1>
+        <p class="lede">We invest in infrastructure for a world that’s more intelligent, secure, and accessible.</p>
+      </section>
+
+      <section>
+        <h2>Mission & Principles</h2>
+        <ul class="list">
+          <li><strong>Founder-first realism:</strong> honest, fast, and helpful — even when we pass.</li>
+          <li><strong>Systems thinking:</strong> map markets, workflows, incentives before underwriting.</li>
+          <li><strong>Evidence over ego:</strong> conviction with calibration; change views with data.</li>
+          <li><strong>Responsible impact:</strong> secure, privacy-respecting, durable products win.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Focus Areas</h2>
+        <div class="cards">
+          <article class="card"><h3>AI Infrastructure</h3><p>Guardrails, evals, inference efficiency, data pipelines, observability.</p></article>
+          <article class="card"><h3>Cybersecurity APIs</h3><p>Identity/policy, DLP, agent security, developer-first primitives.</p></article>
+          <article class="card"><h3>Fintech Operations</h3><p>Payments back-office, reconciliation, compliance automation, treasury.</p></article>
+        </div>
+      </section>
+
+      <footer class="footer"><div>© <span id="y"></span> Epochal Ventures</div></footer>
+    </main>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
